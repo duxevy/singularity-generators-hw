@@ -6,23 +6,6 @@ from src.read_observations import read_observations
 DATA_FILE = Path(__file__).resolve().parent / "data" / "asteroids.txt"
 
 
-def read_positive_integer(prompt: str) -> int:
-    """Запрашивает у пользователя положительное целое число."""
-
-    while True:
-        try:
-            value = int(input(prompt).strip())
-        except ValueError:
-            print("Ошибка: необходимо ввести целое число.")
-            continue
-
-        if value <= 0:
-            print("Ошибка: значение должно быть больше нуля.")
-            continue
-
-        return value
-
-
 def format_asteroid_data(asteroid: tuple[str, str, int, int, float]) -> str:
     """Формирует текстовое представление записи об астероиде."""
 
@@ -36,8 +19,8 @@ def format_asteroid_data(asteroid: tuple[str, str, int, int, float]) -> str:
 
 
 def main():
-    min_diameter = read_positive_integer("Минимальный диаметр (м): ")
-    max_distance = read_positive_integer("Максимальное расстояние (км): ")
+    min_diameter = int(input("Минимальный диаметр (м): ").strip())
+    max_distance = int(input("Максимальное расстояние (км): ").strip())
 
     asteroids_generator = read_observations(DATA_FILE)
     filter_asteroids_generator = filter_asteroids(asteroids_generator, min_diameter, max_distance)
