@@ -31,9 +31,3 @@ def read_observations(
                 int(diameter),
                 float(velocity),
             )
-
-
-if __name__ == "__main__":
-    path = "data/asteroids.txt"
-    generator = read_observations(path)
-    [print(i) for i in generator]
